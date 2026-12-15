@@ -1,0 +1,4 @@
+interface:
+  display_name: "页面骨架探索"
+  short_description: "从 PRD 推导多页面任务流与布局方案，离线对比设计依据，确认后交付骨架"
+  default_prompt: "用 $page-template-designer 根据这份 PRD 探索多页面骨架，展示公共工作流、各方案的决策依据和可操作的离线线框图，等我确认。"

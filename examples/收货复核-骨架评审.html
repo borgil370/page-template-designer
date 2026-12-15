@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>收货复核 · 页面骨架评审</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182e30;--muted:#536768;--line:#d5ded8;--teal:#096a57;--wash:#e2f2eb}
+body{margin:0;color:var(--ink);background:#f6f7f3;font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{max-width:1520px;margin:auto;padding:24px clamp(16px,4vw,72px) 56px}
+button{cursor:pointer;color:inherit;font:inherit;border:1px solid var(--line);background:white;padding:6px 13px;border-radius:6px}
+button:hover{border-color:var(--teal);color:var(--teal)}
+button:focus-visible,summary:focus-visible{outline:3px solid #ca8000;outline-offset:3px}
+[hidden]{display:none!important}
+.mast,.bar,.screens,.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.mast{justify-content:space-between;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px}
+.mast strong{display:flex;align-items:center;gap:10px;color:var(--teal);letter-spacing:1px}
+.mast strong:before{content:"";width:21px;height:16px;border:2px solid;border-radius:3px;background:linear-gradient(90deg,transparent 28%,currentColor 28% 38%,transparent 38%)}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font-size:clamp(25px,3vw,38px);line-height:1.3;margin:23px 0 6px;letter-spacing:-.6px}
+h2{font-size:20px}h3{font-size:16px}
+.lead,small,dt{color:var(--muted)}
+.flow{list-style:none;padding:0;gap:10px 0;margin:17px 0}
+.flow li{display:flex;align-items:center;font-weight:550;font-size:14px}
+.flow li:not(:last-child):after{content:"→";color:#849794;margin:0 14px}
+.flow li b{font:600 12px ui-monospace,monospace;color:var(--teal);margin-right:7px}
+details.context,.verdict{border:1px solid var(--line);background:white;border-radius:9px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600;color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:14px}
+.grid p,.verdict p{font-size:14px;margin-top:6px}
+.bar{margin:24px 0 12px}
+.bar button{font-weight:550}
+.bar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.bar .compare{margin-left:auto}
+#options{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+#options.split{grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr))}
+article[data-name]{border:1px solid var(--line);background:white;border-radius:10px;min-width:0;overflow:hidden;container-type:inline-size}
+.brief{padding:18px 22px}
+.brief>p{margin-top:5px;color:var(--muted)}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:15px}
+dt{font-size:12px;font-weight:600;color:var(--teal)}
+dd{font-size:14px;margin-top:3px}
+.screens{padding:10px 18px;background:#eef2ee;border-block:1px solid var(--line);gap:4px}
+.screens button{font-size:13px;border:1px solid transparent;border-radius:5px;background:transparent;padding:4px 10px}
+.screens button[aria-pressed=true]{background:white;border-color:#c7d4cc;color:var(--teal);font-weight:600}
+section[data-screen]{padding:20px;background:#f5f7f8;color:#253343;font-size:14px;min-width:0}
+.notes{padding:16px 22px;border-top:1px solid var(--line);font-size:14px}
+.notes p+p{margin-top:6px}
+.verdict{margin-top:18px;border-left:4px solid var(--teal)}
+@container (width < 720px){dl{grid-template-columns:1fr;gap:9px}.brief,.notes,section[data-screen]{padding:14px}.screens{padding:8px}}
+@media(max-width:600px){.bar .compare{margin-left:0}.bar button{font-size:13px}.flow li:not(:last-child):after{margin:0 8px}}
+</style>
+<style>
+.wire{border:1px solid #d1d9df;border-radius:6px;overflow:hidden;background:white}
+.wire>header,.pane>header,.actions,.entry{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.wire>header{background:#334354;color:white;padding:10px 16px}
+.wire>header span{font-size:12px;color:#dce4ec}
+.queue{display:grid;grid-template-columns:218px minmax(0,1fr)}
+.list{padding:14px;background:#f8fafb;border-right:1px solid #d7dee5}
+.list strong{font-size:13px}
+.entry{padding:12px;border-bottom:1px solid #e0e5e9;border-radius:0;text-align:left;font-size:14px;width:100%}
+.entry span{flex:1 1 135px}
+.entry small{display:block;font-size:12px;color:#566574}
+.entry.current{background:#e2eaf3;box-shadow:inset 3px 0 #405975}
+.entry button,.pane button{font-size:13px;border-color:#c7d0db;padding:5px 12px;border-radius:4px}
+.pane{padding:18px;min-width:0}
+.pane>header{margin-bottom:12px}
+.wire h3{font-size:16px}
+.wire table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.wire th,.wire td{padding:10px;text-align:right;width:17%;border-bottom:1px solid #e0e5e9}
+.wire th{background:#f1f4f7;font-weight:500;font-size:13px;position:sticky;top:0}
+.wire :is(th,td):first-child{text-align:left;width:66%}
+.wire td small{display:inline-block;min-width:76px;font:12px ui-monospace,monospace}
+.actions{justify-content:flex-end;margin-top:16px}
+.actions span{margin-right:auto;color:#566574;font-size:13px}
+.wire button.main{background:#334354;color:white;border-color:#334354}
+.reading{max-height:294px;overflow:auto}
+.confirm{max-width:540px;margin:16px auto;padding:24px;border:1px solid #d8dfe6}
+.confirm h3{font-size:19px;margin:8px 0}
+.notice{background:#e8f1ef;padding:12px 16px}
+.hint{font-size:13px;margin-top:10px;color:#566574}
+@container(width < 830px){.queue{grid-template-columns:1fr}.list{display:flex;overflow:auto;gap:6px;align-items:center;padding:9px}.list strong{min-width:47px}.list .entry{flex:0 0 160px;font-size:13px;padding:7px}.list small{display:none}.pane{padding:12px}.wire td small{display:block}}
+@container(width < 540px){.wire :is(td,th){padding:7px 4px;width:19%;font-size:13px}.wire :is(td,th):first-child{width:62%}.wire>header span{display:none}.actions span{width:100%}.confirm{padding:12px}.entry span{flex-basis:90px}}
+</style>
+</head>
+<body>
+<main>
+<header class="mast"><strong>页面骨架评审</strong><span>模拟项目　/　收货复核 v1　/　待设计师确认</span></header>
+<h1>核对收货单时，清单要留在眼前吗？</h1>
+<p class="lead">门店收货员逐行比对送货数与实收数，每次只提交一张单。两版均用同一张单据和同一组操作。</p>
+<ol class="flow"><li><b>01</b>从门店清单选单</li><li><b>02</b>核对商品与数量</li><li><b>03</b>选择结论</li><li><b>04</b>复看单号与结论</li><li><b>05</b>提交并回原清单</li></ol>
+<details class="context" open><summary>判断依据与页面关系　·　模拟 PRD v1</summary>
+<div class="grid">
+<div><h3>哪些是硬约束</h3><p>F1　§1 已提供对应行，数量只读。<br>F2　§2 提交前须复看门店、单号与结论，可回退。成功后回清单，由人选下一单。</p></div>
+<div><h3>哪些地方可以变</h3><p>F3　§3 沿用门店清单、紧凑表格与右侧操作。A 把清单缩成侧栏，B 从清单进入独立核对页。确认与结果视图共用。</p></div>
+<div><h3>什么会改变选型</h3><p>F4　§4 既要连续处理，又有仅末尾不同的商品。哪种更常见尚未证实。用一张长名订单和两张相邻单分别走查。</p></div>
+</div></details>
+<nav class="bar" aria-label="选择方案"></nav>
+<p id="widthNote" hidden style="margin:0 0 12px;color:var(--muted);font-size:13px">并排时每版按实际可用宽度排布，可能触发窄屏布局。请单独打开方案核对桌面比例。</p>
+<div id="options"><article data-name="A · 保留清单"><div class="brief"><h2>核对的同时保留相邻单号</h2><p>F4 提到同一供应商连续到货。保持门店清单可见，让收货员随时核实自己处理的是哪一张。</p><dl><div><dt>核心对象</dt><dd>待复核清单中的当前单，单号贯穿核对与提交。</dd></div><div><dt>信息组织依据</dt><dd>按到货记录定位。左栏保留顺序，右侧随选中单变化，窄时压为横向索引。</dd></div><div><dt>跨领域借鉴</dt><dd>借邮件阅读窗的主从关系。按 F2，提交后不自动选下一张。</dd></div></dl></div><section data-screen="核对单据"><div class="wire"><header><b>南岸店　 /　收货复核</b><span>门店运营　　收货员</span></header><div class="task"></div></div><p class="hint">试一试　逐行核对后选择结论，返回检查或模拟提交。上方页签可直接预览各状态，会重置演示。</p></section><section data-screen="门店清单"><div class="wire"><header><b>南岸店　 /　收货复核</b><span>门店运营　　收货员</span></header><div class="pane"><h3>待复核</h3><div class="entry "><span><b>#2408</b>　09:42<small>山谷烘焙 · 4 行</small></span><button class="" data-order="2408" data-go="核对单据">开始核对</button></div><div class="entry "><span><b>#2407</b>　09:38<small>山谷烘焙 · 2 行</small></span><button class="" data-order="2407" data-go="核对单据">开始核对</button></div></div></div><p class="hint">此处演示两张模拟收货单。切到此页可重置本方案的演示。</p></section><section data-screen="确认结论"><div class="wire"><header><b>南岸店　 /　收货复核</b><span>门店运营　　收货员</span></header><div class="pane"><div class="confirm"><small>提交前请再核对一次</small><h3 class="summary"></h3><p>每张单只可提交一次。</p><div class="actions"><button class="" data-go="核对单据">返回检查</button><button class="main" data-go="提交结果">确认提交</button></div></div></div></div><p class="hint">这里只演示页面状态，不写入真实数据。</p></section><section data-screen="提交结果"><div class="wire"><header><b>南岸店　 /　收货复核</b><span>门店运营　　收货员</span></header><div class="notice"></div><div class="pane"><h3>待复核</h3><div class="remaining"></div></div></div><p class="hint">已回到南岸店清单，未自动进入下一单。点击「门店清单」可重新体验。</p></section><div class="notes"><p><b>取舍　</b>不离开核对区就能查看邻单编号。侧栏占用 218 px，长商品名更容易折行。</p><p><b>改选条件　</b>若经常要读名称末尾，或窄屏看不到邻单，保留清单的收益降低。</p></div></article>
+<article data-name="B · 专注核对"><div class="brief"><h2>让相似商品的差异更容易读到</h2><p>F4 提到商品名末尾才区分烘焙程度。选单后让出清单宽度，把名称与两列数量放在同一行。</p><dl><div><dt>核心对象</dt><dd>当前商品行，商品编码与两列数值必须对应。</dd></div><div><dt>信息组织依据</dt><dd>按商品逐行对齐，核对占满内容宽度。长单表头固定，单号和提交区留在表格外。</dd></div><div><dt>跨领域借鉴</dt><dd>借校对台的成对阅读，配对来自 F1。判断相符与否仍由人完成。</dd></div></dl></div><section data-screen="核对单据"><div class="wire"><header><b>南岸店　 /　收货复核</b><span>门店运营　　收货员</span></header><div class="task"></div></div><p class="hint">试一试　逐行核对后选择结论，返回检查或模拟提交。上方页签可直接预览各状态，会重置演示。</p></section><section data-screen="门店清单"><div class="wire"><header><b>南岸店　 /　收货复核</b><span>门店运营　　收货员</span></header><div class="pane"><h3>待复核</h3><div class="entry "><span><b>#2408</b>　09:42<small>山谷烘焙 · 4 行</small></span><button class="" data-order="2408" data-go="核对单据">开始核对</button></div><div class="entry "><span><b>#2407</b>　09:38<small>山谷烘焙 · 2 行</small></span><button class="" data-order="2407" data-go="核对单据">开始核对</button></div></div></div><p class="hint">此处演示两张模拟收货单。切到此页可重置本方案的演示。</p></section><section data-screen="确认结论"><div class="wire"><header><b>南岸店　 /　收货复核</b><span>门店运营　　收货员</span></header><div class="pane"><div class="confirm"><small>提交前请再核对一次</small><h3 class="summary"></h3><p>每张单只可提交一次。</p><div class="actions"><button class="" data-go="核对单据">返回检查</button><button class="main" data-go="提交结果">确认提交</button></div></div></div></div><p class="hint">这里只演示页面状态，不写入真实数据。</p></section><section data-screen="提交结果"><div class="wire"><header><b>南岸店　 /　收货复核</b><span>门店运营　　收货员</span></header><div class="notice"></div><div class="pane"><h3>待复核</h3><div class="remaining"></div></div></div><p class="hint">已回到南岸店清单，未自动进入下一单。点击「门店清单」可重新体验。</p></section><div class="notes"><p><b>取舍　</b>同宽下商品名获得更多空间。查看相邻单必须先返回清单，再进入当前单。</p><p><b>改选条件　</b>若核对时频繁查邻单且商品名较短，移除清单的收益降低。</p></div></article></div>
+<div class="verdict"><h3>先用 B 核对长名称，再用 A 验证查邻单的频率</h3>
+<p>两版从清单到提交都经过选单、选结论和确认，均可返回检查。差异出现在中途查邻单时。A 可直接看编号，B 需返回再进入。若只查当前行，B 给名称留出更多宽度。窄屏下 A 的横向索引可能需要滚动，不能假定总能看见邻单。</p>
+<p>建议先试 B，优先核对名称末尾。若现场观察发现邻单定位才是主要困难，改选 A。这里展示的是原型走查，尚无真实用户效率数据。</p>
+<p><b>请设计师确认</b>　核对过程中，收货员需要看相邻单号，还是只在提交后才需要选下一张？</p></div>
+<!-- 业务内容结束 -->
+</main><script>
+const orders = [["2408", "09:42", "山谷烘焙", [["C-3401", "云岭水洗阿拉比卡咖啡豆 1 kg · 中度烘焙", 24, 24], ["C-3402", "云岭水洗阿拉比卡咖啡豆 1 kg · 深度烘焙", 12, 10], ["C-1510", "冷萃咖啡液 30 ml × 12 支", 8, 8], ["C-1530", "手冲滤纸 100 张装", 18, 18]]], ["2407", "09:38", "山谷烘焙", [["C-3402", "云岭水洗阿拉比卡咖啡豆 1 kg · 深度烘焙", 8, 8], ["C-1530", "手冲滤纸 100 张装", 16, 16]]]]
+for (const [i,v] of [...document.querySelectorAll('article')].entries()) {
+  let selected = '2408', result = '有出入', done = []
+  const row = ([id,time,vendor,goods],compact) => {
+    const info = `<span><b>#${id}</b>　${time}<small>${vendor} · ${goods.length} 行</small></span>`
+    const active = compact && id === selected
+    if (active) return '<div class="entry current">'+info+'</div>'
+    const attrs = `data-order="${id}" data-go="核对单据"`
+    if (compact) return `<button class="entry" ${attrs}>${info}</button>`
+    return `<div class="entry">${info}<button ${attrs}>开始核对</button></div>`
+  }
+  function update() {
+    const [id,time,vendor,goods] = orders.find(o => o[0]===selected)
+    const available = orders.filter(o=>!done.includes(o[0]))
+    const queue = i ? '' : '<div class="list"><strong>待复核</strong>'+available.map(o=>row(o,true)).join('')+'</div>'
+    const items = goods.map(([sku,name,x,y])=>`<tr><td><small>${sku}</small>${name}</td><td>${x}</td><td>${y}</td></tr>`).join('')
+    const previous = done.length ? '提交结果' : '门店清单'
+    v.querySelector('.task').innerHTML = `<div class="${i?'focus':'queue'}">${queue}<div class="pane">
+      <header><h3>收货单 #${id}　·　${vendor}</h3><button data-go="${previous}">返回清单</button></header>
+      <div class="reading"><table><thead><tr><th>商品编码与名称</th><th>送货</th><th>实收</th></tr></thead><tbody>${items}</tbody></table></div>
+      <div class="actions"><span>逐行核对后选择结论</span><button data-verdict="相符" data-go="确认结论">相符</button><button data-verdict="有出入" data-go="确认结论">有出入</button></div></div></div>`
+    v.querySelector('.summary').textContent = '南岸店 · #'+id+' · '+result
+    v.querySelector('.notice').textContent = '已提交 #'+id+'　'+result
+    v.querySelector('.remaining').innerHTML = available.filter(o=>o[0]!==id).map(o=>row(o,false)).join('') || '当前没有待复核单。'
+  }
+  update()
+  v.addEventListener('click', e => {
+    const btn=e.target.closest('button')
+    if(!btn)return
+    const {order,verdict,go} = btn.dataset
+    if (btn.closest('.screens')) {done=btn.textContent==='提交结果'?['2408']:[];selected='2408';result='有出入'}
+    if (order) {selected=order;result='相符'}
+    if (verdict) result=verdict
+    if (go==='提交结果' && btn.textContent==='确认提交') done.push(selected)
+    if (go==='提交结果' && btn.textContent==='返回清单') {
+      v.querySelector('.notice').textContent='南岸店 · 已返回待复核清单'
+      v.querySelector('.remaining').innerHTML=orders.filter(o=>!done.includes(o[0])).map(o=>row(o,false)).join('')
+      return
+    }
+    update()
+  },true)
+}
+</script>
+<script>
+const options = document.querySelector('#options')
+const variants = [...options.querySelectorAll(':scope > article[data-name]')]
+function switches(bar, labels, show) {
+  const controls = labels.map((label, index) => {
+    const button = document.createElement('button')
+    button.textContent = label
+    button.onclick = () => select(index)
+    bar.append(button)
+    return button
+  })
+  function select(index) {
+    controls.forEach((button,i) => button.setAttribute('aria-pressed',i === index))
+    show(index)
+  }
+  select(0)
+  return select
+}
+for (const variant of variants) {
+  const screens = [...variant.querySelectorAll(':scope > section[data-screen]')]
+  const names = screens.map(screen => screen.dataset.screen)
+  const nav = document.createElement('nav')
+  nav.className = 'screens'
+  nav.setAttribute('aria-label',variant.dataset.name + '页面与状态')
+  screens[0].before(nav)
+  const select = switches(nav,names,index => screens.forEach((screen,i) => screen.hidden = i !== index))
+  variant.addEventListener('click', event => {
+    const button = event.target.closest('[data-go]')
+    if (!button) return
+    const index = names.indexOf(button.dataset.go)
+    if (index < 0) throw Error('找不到目标页面 ' + button.dataset.go)
+    select(index)
+    nav.children[index].focus({preventScroll:true})
+    if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView()
+  })
+}
+const labels = variants.map(v => v.dataset.name)
+if (labels.length > 1) labels.push('并排对比')
+const bar = document.querySelector('.bar')
+switches(bar,labels,index => {
+  const split = index === variants.length
+  options.classList.toggle('split',split)
+  document.querySelector('#widthNote').hidden = !split
+  variants.forEach((variant,i) => variant.hidden = !split && i !== index)
+})
+if (variants.length > 1) bar.lastElementChild.classList.add('compare')
+</script>
+</body>
+</html>

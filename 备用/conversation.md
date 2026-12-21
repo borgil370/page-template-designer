@@ -1,6 +1,6 @@
 # 页面骨架探索 Skill 的设计对话
 
-这段对话记录了从提出需求到发布首版的过程。早期设想经过了多轮调整，最终确定以 L2 的任务与交互探索为核心，L3 产品建议仅供讨论。当前使用规则见 [SKILL.md](../SKILL.md)。
+这段对话记录了从提出需求到发布首版的过程。早期设想经过了多轮调整，最终确定以 L2 的任务与交互探索为核心，L3 产品建议仅供讨论。当前使用规则见 [SKILL.md](../page-template-designer/SKILL.md)。
 
 按北京时间排列，收录至 2026 年 12 月 21 日提出同步请求为止。保留双方发言、选段批注和进度更新，省略工具日志和内部标识。本机链接已换成仓库链接，HTML 示例下载后可在浏览器打开。
 
@@ -2035,14 +2035,14 @@ OK，**以 L2 为核心，具备 L3 的思考能力，同时将 L3 产生的产�
 
 我用一个模拟的「门店收货复核」业务需求，制作了两个可以交互的骨架方案。
 
-**[打开交互式页面骨架评审工作台](../examples/收货复核-骨架评审.html)**
+**[打开交互式页面骨架评审工作台](../page-template-designer/examples/收货复核-骨架评审.html)**
 
 你可以切换方案、并排比较、选择收货单、核对商品、模拟提交，体验不同的工作方式。
 
 配套材料：
 
-- [模拟 PRD](../examples/收货复核-模拟PRD.md)
-- [独立的 L3 产品建议](../examples/产品建议-仅供讨论.md)
+- [模拟 PRD](../page-template-designer/examples/收货复核-模拟PRD.md)
+- [独立的 L3 产品建议](../page-template-designer/examples/产品建议-仅供讨论.md)
 
 #### 二、这次实现的核心能力
 
@@ -2061,14 +2061,14 @@ OK，**以 L2 为核心，具备 L3 的思考能力，同时将 L3 产生的产�
 
 #### 三、Skill 文件
 
-**[下载完整 Skill 压缩包](https://github.com/borgil370/page-template-designer/archive/refs/heads/main.zip)**
+**[下载完整 Skill 压缩包](https://github.com/borgil370/page-template-designer/archive/46cd7f23d89b5ce3e94b520541f8c54a001954ce.zip)**
 
 也可以单独查看核心文件。
 
-- [SKILL.md — 核心执行流程](../SKILL.md)
-- [设计探索与决策方法](../references/explore.md)
-- [离线交互模式库](../references/patterns.md)
-- [评审与交付规范](../references/delivery.md)
+- [SKILL.md — 核心执行流程](../page-template-designer/SKILL.md)
+- [设计探索与决策方法](../page-template-designer/references/explore.md)
+- [离线交互模式库](../page-template-designer/references/patterns.md)
+- [评审与交付规范](../page-template-designer/references/delivery.md)
 
 #### 四、验证情况
 
@@ -2118,7 +2118,7 @@ OK，**以 L2 为核心，具备 L3 的思考能力，同时将 L3 产生的产�
 - 已补充中文 README，包含安装方法和使用说明。
 - 已验证无需登录即可访问和下载。
 
-[直接下载 Skill ZIP](https://github.com/borgil370/page-template-designer/archive/refs/heads/main.zip)
+[直接下载 Skill ZIP](https://github.com/borgil370/page-template-designer/archive/46cd7f23d89b5ce3e94b520541f8c54a001954ce.zip)
 
 本地项目也已关联远程仓库，后续可以直接迭代更新。
 
